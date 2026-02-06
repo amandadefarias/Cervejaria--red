@@ -1,0 +1,862 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Brewery Landing Page</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@100..900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#ec1337",
+              "background-light": "#f8f6f6",
+              "background-dark": "#221013",
+              "card-dark": "#2d1b1e",
+            },
+            fontFamily: {
+              display: ["Work Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Custom scrollbar hiding */
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden"
+  >
+    <div class="relative flex min-h-screen w-full flex-col group/design-root">
+      <!-- Navigation -->
+      <header
+  class="sticky top-0 z-50 w-full backdrop-blur-md bg-background-light/90 dark:bg-background-dark/80 border-b border-gray-200 dark:border-white/10"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div
+          class="flex items-center justify-center size-8 rounded-full bg-primary/20 text-primary"
+        >
+          <span class="material-symbols-outlined">sports_bar</span>
+        </div>
+        <h2 class="text-lg font-bold tracking-tight uppercase">
+          IronHops Brewery
+        </h2>
+      </div>
+
+      <!-- NAV DESKTOP -->
+      <nav
+        id="desktop-nav"
+        class="hidden md:flex items-center gap-8"
+      >
+        <a class="text-sm font-medium hover:text-primary transition-colors" href="#beers">Our Beers</a>
+        <a class="text-sm font-medium hover:text-primary transition-colors" href="#about">About Us</a>
+        <a class="text-sm font-medium hover:text-primary transition-colors" href="#events">Events</a>
+        <a class="text-sm font-medium hover:text-primary transition-colors" href="#contact">Contact</a>
+      </nav>
+
+      <!-- BOTÕES DIREITA -->
+      <div class="flex items-center gap-4">
+        <button
+          class="hidden sm:flex h-10 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-white shadow-lg shadow-primary/30 transition-transform active:scale-95 hover:bg-red-600"
+        >
+          Book a Table
+        </button>
+
+        <!-- BOTÃO MOBILE -->
+        <button
+          id="menu-toggle"
+          class="md:hidden p-2 text-white"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <span class="material-symbols-outlined" id="menu-icon">menu</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU MOBILE (POPUP) -->
+  <nav
+    id="mobile-nav"
+    class="md:hidden hidden bg-background-light/95 dark:bg-background-dark/95 border-t border-gray-200 dark:border-white/10"
+  >
+    <div class="px-4 py-4 space-y-3">
+      <a class="block text-sm font-medium hover:text-primary transition-colors" href="#beers">Our Beers</a>
+      <a class="block text-sm font-medium hover:text-primary transition-colors" href="#about">About Us</a>
+      <a class="block text-sm font-medium hover:text-primary transition-colors" href="#events">Events</a>
+      <a class="block text-sm font-medium hover:text-primary transition-colors" href="#contact">Contact</a>
+      <button
+        class="mt-2 w-full h-10 flex items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-white shadow-lg shadow-primary/30 transition-transform active:scale-95 hover:bg-red-600"
+      >
+        Book a Table
+      </button>
+    </div>
+  </nav>
+</header>
+
+      <!-- Hero Section -->
+      <div
+        class="relative w-full h-[600px] md:h-[700px] flex items-center justify-center overflow-hidden"
+      >
+        <!-- Background Image -->
+        <div
+          class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+          data-alt="Golden beer being poured into a glass with bubbles rising"
+          style="
+            background-image:
+              linear-gradient(rgba(34, 16, 19, 0.4), rgba(34, 16, 19, 0.9)),
+              url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAEL-QYmcvz67giS6zgyKUiIFIyu2J4AuoEFvUu32YG4z_cDttImfyMkx8CmwsLYcSK1sn6-N-H3MTbe7L4jHcK6_X_n_AMxA47FHGLyp13BdMVGrqiq_73LgW0FvxtqdKYXI2scGdNkHSKaAxObpQTjiuqCWlcfe-H-ngp7LyNTjjb2V_fsXtDl6Rvx-tQ-u3BkNXqol0gIpGK18-chKXVT7HOSjvZ8r39l04T7ZNQlt9xSmxixLAb7YtevWy5nqIkex2zJ0SDHzQ&quot;);
+          "
+        ></div>
+        <div class="relative z-10 container mx-auto px-4 text-center">
+          <div class="flex flex-col items-center gap-6 max-w-3xl mx-auto">
+            <span
+              class="inline-block py-1 px-3 rounded-full bg-primary/20 border border-primary/30 text-primary text-xs font-bold tracking-wider uppercase backdrop-blur-sm"
+            >
+              Est. 2015 • Local Brews
+            </span>
+            <h1
+              class="text-5xl md:text-7xl font-black leading-tight tracking-tighter text-white drop-shadow-xl"
+            >
+              Crafted for the <span class="text-primary">Bold</span>.
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 max-w-2xl font-light">
+              Experience the finest local ingredients brewed to perfection. From
+              hoppy IPAs to rich stouts, discover your new favorite pint.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 mt-4">
+              <button
+                class="h-12 px-8 rounded-lg bg-primary text-white font-bold text-base shadow-lg shadow-primary/30 hover:bg-red-600 transition-all flex items-center justify-center gap-2"
+              >
+                <span class="material-symbols-outlined text-[20px]"
+                  >restaurant_menu</span
+                >
+                View Our Menu
+              </button>
+              <button
+                class="h-12 px-8 rounded-lg bg-white/10 backdrop-blur-md border border-white/20 text-white font-bold text-base hover:bg-white/20 transition-all flex items-center justify-center gap-2"
+              >
+                <span class="material-symbols-outlined text-[20px]"
+                  >storefront</span
+                >
+                Find a Store
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Stats Banner -->
+      <div class="w-full bg-card-dark border-y border-white/5 py-8">
+        <div class="container mx-auto px-4">
+          <div
+            class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-white/10"
+          >
+            <div>
+              <p class="text-3xl font-black text-primary">12+</p>
+              <p class="text-sm text-gray-400 uppercase tracking-widest mt-1">
+                Signature Brews
+              </p>
+            </div>
+            <div>
+              <p class="text-3xl font-black text-primary">2015</p>
+              <p class="text-sm text-gray-400 uppercase tracking-widest mt-1">
+                Established
+              </p>
+            </div>
+            <div>
+              <p class="text-3xl font-black text-primary">5k+</p>
+              <p class="text-sm text-gray-400 uppercase tracking-widest mt-1">
+                Barrels/Year
+              </p>
+            </div>
+            <div>
+              <p class="text-3xl font-black text-primary">2</p>
+              <p class="text-sm text-gray-400 uppercase tracking-widest mt-1">
+                Taproom Locations
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <main class="flex-grow">
+        <!-- Our Beers Section (Carousel) -->
+        <section
+          class="py-20 container mx-auto px-4 sm:px-6 lg:px-8"
+          id="beers"
+        >
+          <div class="flex items-end justify-between mb-10">
+            <div>
+              <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-2">
+                Our Signature Beers
+              </h2>
+              <p class="text-gray-400 max-w-lg">
+                Brewed with passion and precision using the finest local hops.
+              </p>
+            </div>
+            <a
+              class="hidden sm:flex items-center text-primary font-bold hover:underline gap-1"
+              href="#"
+            >
+              View All Brews
+              <span class="material-symbols-outlined text-sm"
+                >arrow_forward</span
+              >
+            </a>
+          </div>
+          <div
+            class="flex overflow-x-auto hide-scrollbar pb-8 -mx-4 px-4 sm:mx-0 sm:px-0 gap-6 snap-x snap-mandatory"
+          >
+            <!-- Beer Card 1 -->
+            <div
+              class="snap-start shrink-0 w-[280px] md:w-[320px] flex flex-col rounded-xl bg-white dark:bg-card-dark border border-gray-200 dark:border-white/5 overflow-hidden transition-transform hover:-translate-y-1 hover:shadow-xl"
+            >
+              <div
+                class="h-64 bg-gray-200 dark:bg-gray-800 relative group overflow-hidden"
+                data-alt="Golden lager beer bottle with condensation on a wooden table"
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuD_wfy3INthN4wGubW7cmDNhEnpTwxKZJV3U7Z29Veukhw5mVzACe_C-lPB13KpTXRhibC7Xsy3OZqYXaRAmUsIqXZewIS4Sv7UUKXryw8nh6-lm2SL2j4Ztdps1LemI09I3ABbi-smNNSR5WRaIRgGSeJV2v0eBnIeiSK94E76PskZtf8rO3G7UcCey765WmZzh3Pm54hCd8n_kzQoIuDfrDifSkxu6jcHR8D5Zfhx9UwGI2OvBA5aF7tEO0x8naiBiMkDVLdkelE&quot;);
+                  background-size: cover;
+                  background-position: center;
+                "
+              >
+                <div
+                  class="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-xs font-bold px-2 py-1 rounded"
+                >
+                  LAGER
+                </div>
+              </div>
+              <div class="p-5 flex flex-col flex-1">
+                <div class="flex justify-between items-start mb-2">
+                  <h3 class="text-xl font-bold">Golden Sunrise</h3>
+                  <span class="text-primary font-bold">5.2%</span>
+                </div>
+                <p class="text-gray-500 dark:text-gray-400 text-sm mb-4 flex-1">
+                  A crisp and refreshing lager with hints of honey and noble
+                  hops. Perfect for sunny days.
+                </p>
+                <div
+                  class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100 dark:border-white/10"
+                >
+                  <span
+                    class="text-xs font-medium text-gray-400 uppercase tracking-wider"
+                    >IBU: 24</span
+                  >
+                  <button
+                    class="text-sm font-bold text-primary hover:text-red-400"
+                  >
+                    Details
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Beer Card 2 -->
+            <div
+              class="snap-start shrink-0 w-[280px] md:w-[320px] flex flex-col rounded-xl bg-white dark:bg-card-dark border border-gray-200 dark:border-white/5 overflow-hidden transition-transform hover:-translate-y-1 hover:shadow-xl"
+            >
+              <div
+                class="h-64 bg-gray-200 dark:bg-gray-800 relative group overflow-hidden"
+                data-alt="Hazy IPA beer glass filled with orange liquid and thick foam"
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuB9MISB07kYfm4qGhYc_XmfTpSC1LRs2jEGP77Kaq1g3REXPQlvnbyA6LAEWt_GEAs0Vb_Fnm6ZsYIx9FFdAuZRQVi4wjzvuXpDvgzVkxDYA69wNnnV6uKy0_mGUaTclYsornXHy4CaOsrQCvLtEmF8RWBDbAOLHWmHMN7km_uY2JL2x2OxlhKQCmcyXQ1itk4SOg5C9Qb425JDW0izO0VZ2JrWOTBuAybOQcm02mAjxJdNDZP9Q0xDilwt4U8QDXpz3j5LpF3dQbk&quot;);
+                  background-size: cover;
+                  background-position: center;
+                "
+              >
+                <div
+                  class="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-xs font-bold px-2 py-1 rounded"
+                >
+                  IPA
+                </div>
+              </div>
+              <div class="p-5 flex flex-col flex-1">
+                <div class="flex justify-between items-start mb-2">
+                  <h3 class="text-xl font-bold">Hazy Horizon</h3>
+                  <span class="text-primary font-bold">6.8%</span>
+                </div>
+                <p class="text-gray-500 dark:text-gray-400 text-sm mb-4 flex-1">
+                  Juicy and tropical, bursting with mango and citrus notes. A
+                  smooth mouthfeel with low bitterness.
+                </p>
+                <div
+                  class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100 dark:border-white/10"
+                >
+                  <span
+                    class="text-xs font-medium text-gray-400 uppercase tracking-wider"
+                    >IBU: 45</span
+                  >
+                  <button
+                    class="text-sm font-bold text-primary hover:text-red-400"
+                  >
+                    Details
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Beer Card 3 -->
+            <div
+              class="snap-start shrink-0 w-[280px] md:w-[320px] flex flex-col rounded-xl bg-white dark:bg-card-dark border border-gray-200 dark:border-white/5 overflow-hidden transition-transform hover:-translate-y-1 hover:shadow-xl"
+            >
+              <div
+                class="h-64 bg-gray-200 dark:bg-gray-800 relative group overflow-hidden"
+                data-alt="Dark stout beer being poured showing rich dark color"
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCdEOyV9gRGJ_LxDSvWRe6X1zG2ASxYs6hKyoZAA6hqStjZe-1usy3zHuhk-Mk69QcYEv7HPb8zi88-OZNt87HfWSaI4rZvVEIOCYp81bKMzOLqO380D6OQFHMmEzE5D_PAg-z77RwxdaziuQtZnU9i27H3tmmK85KzIUmX20FYyE0tLNl7Wa6WzrT3BPRgOtFx2aBRkxQvukIeH2dy7aZbUYtAtGXDK8JpfY2WzZgsU5qFKyBa-Wnwz5fxHmfFAyUtdg1dyvepGwU&quot;);
+                  background-size: cover;
+                  background-position: center;
+                "
+              >
+                <div
+                  class="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-xs font-bold px-2 py-1 rounded"
+                >
+                  STOUT
+                </div>
+              </div>
+              <div class="p-5 flex flex-col flex-1">
+                <div class="flex justify-between items-start mb-2">
+                  <h3 class="text-xl font-bold">Midnight Oil</h3>
+                  <span class="text-primary font-bold">8.5%</span>
+                </div>
+                <p class="text-gray-500 dark:text-gray-400 text-sm mb-4 flex-1">
+                  Dark, bold, and roasty with flavors of espresso and dark
+                  chocolate. A winter favorite.
+                </p>
+                <div
+                  class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100 dark:border-white/10"
+                >
+                  <span
+                    class="text-xs font-medium text-gray-400 uppercase tracking-wider"
+                    >IBU: 60</span
+                  >
+                  <button
+                    class="text-sm font-bold text-primary hover:text-red-400"
+                  >
+                    Details
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Beer Card 4 -->
+            <div
+              class="snap-start shrink-0 w-[280px] md:w-[320px] flex flex-col rounded-xl bg-white dark:bg-card-dark border border-gray-200 dark:border-white/5 overflow-hidden transition-transform hover:-translate-y-1 hover:shadow-xl"
+            >
+              <div
+                class="h-64 bg-gray-200 dark:bg-gray-800 relative group overflow-hidden"
+                data-alt="Red ale in a tulip glass on a bar counter"
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBKEVSeeB2XtVfh6a4yNkyEH3al4dWM9jY0ONC4eagA8p9yOvBZzv4kK0Rh6FjgQ6PGn9qKlV2aZDszzi3JieV7gOKnZ9rYIyp0USyC6EgCqJOXOx8TqyQ48w-UmLOyrnV_VxUgsDvSrXQef9caSWBuR2KvH-qB7X9Ool3aq2KsfXX1bOgSxllIbXwi8dyNErAY1FVYK3sYN8MU2f1tNykIkob-y_-2SKbK3RNks0b1valXmNcNzr0c_1oUHXVouM1Q8Mi6uqNGMeQ&quot;);
+                  background-size: cover;
+                  background-position: center;
+                "
+              >
+                <div
+                  class="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-xs font-bold px-2 py-1 rounded"
+                >
+                  RED ALE
+                </div>
+              </div>
+              <div class="p-5 flex flex-col flex-1">
+                <div class="flex justify-between items-start mb-2">
+                  <h3 class="text-xl font-bold">Crimson Tide</h3>
+                  <span class="text-primary font-bold">5.8%</span>
+                </div>
+                <p class="text-gray-500 dark:text-gray-400 text-sm mb-4 flex-1">
+                  A balanced amber ale with caramel sweetness and a touch of
+                  roasted barley.
+                </p>
+                <div
+                  class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100 dark:border-white/10"
+                >
+                  <span
+                    class="text-xs font-medium text-gray-400 uppercase tracking-wider"
+                    >IBU: 30</span
+                  >
+                  <button
+                    class="text-sm font-bold text-primary hover:text-red-400"
+                  >
+                    Details
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8 text-center sm:hidden">
+            <a
+              class="inline-flex items-center text-primary font-bold hover:underline gap-1"
+              href="#"
+            >
+              View All Brews
+              <span class="material-symbols-outlined text-sm"
+                >arrow_forward</span
+              >
+            </a>
+          </div>
+        </section>
+        <!-- About Us Section -->
+        <section class="py-20 bg-white dark:bg-black/20" id="about">
+          <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+              class="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center"
+            >
+              <div class="flex-1 space-y-8">
+                <div>
+                  <h4
+                    class="text-primary font-bold tracking-widest uppercase mb-2"
+                  >
+                    Our Story
+                  </h4>
+                  <h2
+                    class="text-3xl md:text-5xl font-black leading-tight mb-6"
+                  >
+                    Breeding Tradition with Modern Innovation
+                  </h2>
+                  <p
+                    class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed"
+                  >
+                    Founded in 2015, IronHops started in a garage with a passion
+                    for good beer and great community. We believe in the art of
+                    traditional brewing mixed with modern innovation. Our master
+                    brewers use only the finest local hops and grains to create
+                    flavors that bring people together.
+                  </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div class="flex gap-4">
+                    <div
+                      class="shrink-0 size-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary"
+                    >
+                      <span class="material-symbols-outlined">agriculture</span>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-lg mb-1">Locally Sourced</h4>
+                      <p class="text-sm text-gray-500 dark:text-gray-400">
+                        Ingredients straight from local farms to your glass.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex gap-4">
+                    <div
+                      class="shrink-0 size-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary"
+                    >
+                      <span class="material-symbols-outlined">groups</span>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-lg mb-1">Community First</h4>
+                      <p class="text-sm text-gray-500 dark:text-gray-400">
+                        A gathering place for friends, families, and neighbors.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <button
+                  class="flex items-center justify-center h-12 px-6 rounded-lg border-2 border-primary text-primary font-bold hover:bg-primary hover:text-white transition-colors"
+                >
+                  Learn More About Us
+                </button>
+              </div>
+              <div class="flex-1 w-full">
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="space-y-4 mt-8">
+                    <div
+                      class="rounded-2xl overflow-hidden aspect-[4/5]"
+                      data-alt="Close up of brewing tanks in a modern brewery"
+                      style="
+                        background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAxcz8uzHzGcjaD8vhiKEXGsqLs5mOWtvHe5MlVICqzM1xa_VRrbsKzb_YoizCoQFcZxkpyB2GcNwuY5_zcDyetR2wH8EzTk1aiKAHtAVgv0dkJaJG3lFZ_ypJzATKSVYqRk_wL7VAV6XThW_IVwxwFcPWRNzNAsCb9vUe2DEEAnCUcuFGrTVCHFUlY1Slm_CKF_VQQ1AXEinTmf1yKYheHFwzmRxdtog8uMZY_yRZlgNJRMq3raPQXnNuc60xGs0n9g7_jMfGdfWk&quot;);
+                        background-size: cover;
+                      "
+                    ></div>
+                  </div>
+                  <div class="space-y-4">
+                    <div
+                      class="rounded-2xl overflow-hidden aspect-[4/5]"
+                      data-alt="Bartender pouring beer from a tap in a bar"
+                      style="
+                        background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAFiaZuJO5YNk-r_RYd87tAdbzvYJX7hQyR6jPi2PZanN1jR1Uswfk9Ap8sUOpXfuudJxoXuziTkiTQZn9GSCjtvjSp4rDzB2Yek1ZRUp1MQSZuoz2Z8fLHeq4nalkiAf9gMjwG5dqxupOz-f2QZ8Ep0Wx3fhGcuIHjGmBRPVJD0sVXo2dNd3jDxMoXDxjr3F4nZNggoHH_vOmstCABkDGJWu48DGWvTvIgSVyHrlIvB6BLwFRLxvkwqrnp1Wr3dS7G6ehmrwXQwUQ&quot;);
+                        background-size: cover;
+                      "
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Events Section -->
+        <section
+          class="py-20 container mx-auto px-4 sm:px-6 lg:px-8"
+          id="events"
+        >
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">
+              Upcoming Events
+            </h2>
+            <p class="text-gray-400">
+              Join us for live music, trivia nights, and special releases in our
+              taproom.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Event Card 1 -->
+            <div
+              class="group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 dark:border-white/5 bg-white dark:bg-card-dark transition-all hover:border-primary/50"
+            >
+              <div
+                class="absolute top-4 left-4 z-10 flex flex-col items-center justify-center rounded-lg bg-primary p-2 text-white w-14 shadow-lg"
+              >
+                <span class="text-xs font-medium uppercase">Jun</span>
+                <span class="text-xl font-black">15</span>
+              </div>
+              <div
+                class="h-48 bg-gray-200 dark:bg-gray-800 overflow-hidden"
+                data-alt="Live band performing on a small stage in a bar"
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuB4mBT17yHqv1UyZD7XyC3YSVVtkKxFf3iW-hsoZchWyMDLoct7C7tlXO5Qx8bC1QJLS1swXR82777-3WqbgDvhlIRtdl3nojSdWzCpvfwPGw2iC2iOA3vCDskR-IwEzG7pU07V0hmbqbbGAzb0Lrpr8WTYpIgy1yoxDT5lxY8JdNhcH7zWeost4W0VTe8-qHEo_a4byu9UZfAfA13zCAfShmOB_mbis1FkZmjmKBAIPxZvcv5UtUoDwtxS9GMyN5PTaTlz9hfSwe8&quot;);
+                  background-size: cover;
+                  background-position: center;
+                "
+              ></div>
+              <div class="flex flex-col flex-1 p-6">
+                <div class="mb-4">
+                  <h3
+                    class="text-xl font-bold group-hover:text-primary transition-colors"
+                  >
+                    Friday Night Live Music
+                  </h3>
+                  <p class="text-sm text-gray-500 mt-1">8:00 PM - 11:00 PM</p>
+                </div>
+                <p class="text-gray-400 text-sm mb-6 flex-1">
+                  Enjoy local bands and acoustic sets while sipping on your
+                  favorite brews.
+                </p>
+                <a
+                  class="inline-flex items-center text-sm font-bold text-primary hover:underline"
+                  href="#"
+                >
+                  RSVP Now
+                  <span class="material-symbols-outlined text-sm ml-1"
+                    >chevron_right</span
+                  >
+                </a>
+              </div>
+            </div>
+            <!-- Event Card 2 -->
+            <div
+              class="group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 dark:border-white/5 bg-white dark:bg-card-dark transition-all hover:border-primary/50"
+            >
+              <div
+                class="absolute top-4 left-4 z-10 flex flex-col items-center justify-center rounded-lg bg-primary p-2 text-white w-14 shadow-lg"
+              >
+                <span class="text-xs font-medium uppercase">Jun</span>
+                <span class="text-xl font-black">18</span>
+              </div>
+              <div
+                class="h-48 bg-gray-200 dark:bg-gray-800 overflow-hidden"
+                data-alt="Group of friends laughing at a trivia night in a pub"
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAoGxzHYjaGpmvploN_3xN2JziB4aqdQmaVFXVA2-7gE8NWV78cbKecFuBzK9wZn3WKtnHmqs0E_a5XlJit_doZJHhkEReTripQ2VVza4BwOPZf581hWocnmI0u-9-WO0kLEzVCq47UmbIwCFbDbo0fFJ2cf1Nw9PbO9qXhutRR7lJTEMjOlR8iMrFr_4iismUK1diFC7RT9TZijZXDUy-4Qjzs3Xh5_ZAds-enD-dgy8KWpUQHsbdsweREX3pOfOwxnMAYeeOPbnQ&quot;);
+                  background-size: cover;
+                  background-position: center;
+                "
+              ></div>
+              <div class="flex flex-col flex-1 p-6">
+                <div class="mb-4">
+                  <h3
+                    class="text-xl font-bold group-hover:text-primary transition-colors"
+                  >
+                    Trivia Tuesday
+                  </h3>
+                  <p class="text-sm text-gray-500 mt-1">7:00 PM - 9:00 PM</p>
+                </div>
+                <p class="text-gray-400 text-sm mb-6 flex-1">
+                  Test your knowledge and win prizes! Teams of up to 6 people
+                  allowed.
+                </p>
+                <a
+                  class="inline-flex items-center text-sm font-bold text-primary hover:underline"
+                  href="#"
+                >
+                  RSVP Now
+                  <span class="material-symbols-outlined text-sm ml-1"
+                    >chevron_right</span
+                  >
+                </a>
+              </div>
+            </div>
+            <!-- Event Card 3 -->
+            <div
+              class="group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 dark:border-white/5 bg-white dark:bg-card-dark transition-all hover:border-primary/50"
+            >
+              <div
+                class="absolute top-4 left-4 z-10 flex flex-col items-center justify-center rounded-lg bg-primary p-2 text-white w-14 shadow-lg"
+              >
+                <span class="text-xs font-medium uppercase">Jun</span>
+                <span class="text-xl font-black">24</span>
+              </div>
+              <div
+                class="h-48 bg-gray-200 dark:bg-gray-800 overflow-hidden"
+                data-alt="Food truck serving customers outside a brewery"
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuC4hcVEXglzY8bTbAyNj5D_OG71sciCZfM67ux6omCd-fyKO9DNKUnDAsKFj8nV3RNnBc80gSNkcrd6qcck5BBluOduMXB-nMVWiRFoR_eYp51V-Y6Se9ti7x-dUVactZ0XBzBUXjyZ4aD71myKJwbEswB1So8j200ahWW2Vw0E_JO9jTBF26GOcx3fHlG09gOpqwHiPc4BZMCJi8VqxMsvzm7BT5d6rFQcXW7ZMNGc2gzM8gXMQ5JT6kgd7VrIyJDH58lvoOv_ykg&quot;);
+                  background-size: cover;
+                  background-position: center;
+                "
+              ></div>
+              <div class="flex flex-col flex-1 p-6">
+                <div class="mb-4">
+                  <h3
+                    class="text-xl font-bold group-hover:text-primary transition-colors"
+                  >
+                    Food Truck Festival
+                  </h3>
+                  <p class="text-sm text-gray-500 mt-1">12:00 PM - 6:00 PM</p>
+                </div>
+                <p class="text-gray-400 text-sm mb-6 flex-1">
+                  Showcasing the city's best street food to pair perfectly with
+                  our summer ales.
+                </p>
+                <a
+                  class="inline-flex items-center text-sm font-bold text-primary hover:underline"
+                  href="#"
+                >
+                  RSVP Now
+                  <span class="material-symbols-outlined text-sm ml-1"
+                    >chevron_right</span
+                  >
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Newsletter CTA -->
+        <section class="py-20 relative overflow-hidden">
+          <div
+            class="absolute inset-0 bg-primary/90 dark:bg-primary/10 dark:border-y dark:border-primary/20"
+          ></div>
+          <!-- Pattern Overlay -->
+          <div
+            class="absolute inset-0 opacity-10"
+            style="
+              background-image: radial-gradient(#000 1px, transparent 1px);
+              background-size: 20px 20px;
+            "
+          ></div>
+          <div class="container mx-auto px-4 relative z-10">
+            <div
+              class="flex flex-col md:flex-row items-center justify-between gap-8 max-w-5xl mx-auto"
+            >
+              <div class="text-center md:text-left">
+                <h2 class="text-3xl font-black text-white mb-2">
+                  Join the Mug Club
+                </h2>
+                <p class="text-white/80 md:text-lg">
+                  Get exclusive access to new releases, events, and member-only
+                  discounts.
+                </p>
+              </div>
+              <form class="flex w-full md:w-auto gap-2">
+                <input
+                  class="h-12 px-4 rounded-lg bg-white/10 border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white w-full md:w-80"
+                  placeholder="Enter your email"
+                  type="email"
+                />
+                <button
+                  class="h-12 px-6 rounded-lg bg-white text-primary font-bold hover:bg-gray-100 transition-colors"
+                  type="button"
+                >
+                  Subscribe
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- Footer -->
+      <footer
+        class="bg-black text-white pt-20 pb-10 border-t border-white/10"
+        id="contact"
+      >
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16"
+          >
+            <!-- Brand -->
+            <div class="space-y-4">
+              <div class="flex items-center gap-2 mb-4">
+                <div
+                  class="flex items-center justify-center size-8 rounded-full bg-primary text-white"
+                >
+                  <span class="material-symbols-outlined text-sm"
+                    >sports_bar</span
+                  >
+                </div>
+                <h2 class="text-lg font-bold tracking-tight uppercase">
+                  IronHops Brewery
+                </h2>
+              </div>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Crafting community through exceptional beer. Locally owned and
+                operated since 2015.
+              </p>
+              <div class="flex gap-4">
+                <a
+                  class="size-10 rounded-full bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center transition-colors text-gray-400"
+                  href="#"
+                >
+                  <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+                    <path
+                      d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"
+                    ></path>
+                  </svg>
+                </a>
+                <a
+                  class="size-10 rounded-full bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center transition-colors text-gray-400"
+                  href="#"
+                >
+                  <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+                    <path
+                      d="M12 2.163c3.204 0 3.584.012 4.85.072 3.252.143 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                    ></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <!-- Links -->
+            <div>
+              <h3 class="text-white font-bold mb-6">Quick Links</h3>
+              <ul class="space-y-4 text-gray-400 text-sm">
+                <li>
+                  <a class="hover:text-primary transition-colors" href="#"
+                    >Our Menu</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-primary transition-colors" href="#"
+                    >Book a Table</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-primary transition-colors" href="#"
+                    >Gift Cards</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-primary transition-colors" href="#"
+                    >Careers</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-primary transition-colors" href="#"
+                    >Private Events</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <!-- Hours -->
+            <div>
+              <h3 class="text-white font-bold mb-6">Opening Hours</h3>
+              <ul class="space-y-4 text-gray-400 text-sm">
+                <li class="flex justify-between border-b border-white/10 pb-2">
+                  <span>Mon - Thu</span>
+                  <span class="text-white">4pm - 10pm</span>
+                </li>
+                <li class="flex justify-between border-b border-white/10 pb-2">
+                  <span>Friday</span>
+                  <span class="text-white">2pm - 12am</span>
+                </li>
+                <li class="flex justify-between border-b border-white/10 pb-2">
+                  <span>Saturday</span>
+                  <span class="text-white">12pm - 12am</span>
+                </li>
+                <li class="flex justify-between">
+                  <span>Sunday</span>
+                  <span class="text-white">12pm - 9pm</span>
+                </li>
+              </ul>
+            </div>
+            <!-- Contact -->
+            <div>
+              <h3 class="text-white font-bold mb-6">Visit Us</h3>
+              <div class="space-y-4 text-gray-400 text-sm">
+                <p class="flex gap-3">
+                  <span class="material-symbols-outlined text-primary text-base"
+                    >location_on</span
+                  >
+                  123 Brewery Lane,<br />Craft City, ST 12345
+                </p>
+                <p class="flex gap-3">
+                  <span class="material-symbols-outlined text-primary text-base"
+                    >phone</span
+                  >
+                  (555) 123-4567
+                </p>
+                <p class="flex gap-3">
+                  <span class="material-symbols-outlined text-primary text-base"
+                    >mail</span
+                  >
+                  hello@ironhops.com
+                </p>
+                <div
+                  class="rounded-lg overflow-hidden h-32 mt-4 bg-gray-800"
+                  data-alt="Map showing the location of the brewery in Craft City"
+                  data-location="Craft City"
+                  style="
+                    background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBx3pJ0fGvDQWc_Pqkv9Hu6QmxsWg-M1ZOpPpZiDLvjvsjsvZmF9ZnmsAXe_penOWx_UL1qqwf7_Q19juPJRxNlcQaV6M-1yD6m0zFcC11H87d1bmQ_6Aj-27C5ONoix5YauEsOPQPnvIbTTquEZ9TQ_ABp3tw1TftnTP-aNVEosi_jQceas0dUorQeqacgeXsRg0bRIhLQbc02L9LUlcoEYoFjFTLSvj4GtqiO2Ipz6NRJ4TiVJcPwo0zKmwtlsSGIJTQd-TzErAs&quot;);
+                    background-size: cover;
+                  "
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+          >
+            <p class="text-gray-500 text-xs">
+              © 2024 IronHops Brewery. All rights reserved.
+            </p>
+            <div class="flex gap-6 text-xs text-gray-500">
+              <a class="hover:text-white transition-colors" href="#"
+                >Privacy Policy</a
+              >
+              <a class="hover:text-white transition-colors" href="#"
+                >Terms of Service</a
+              >
+              <span class="text-primary font-bold">Must be 21+ to enter</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="./scripts.js"></script>
+  </body>
+</html>
